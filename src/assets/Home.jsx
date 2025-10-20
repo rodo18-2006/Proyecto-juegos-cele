@@ -4,8 +4,25 @@ import { FaGamepad, FaStar, FaCog } from "react-icons/fa";
 import "../main.css";
 
 function Home() {
+  const wordOfTheDay = { english: "Apple 🍎", spanish: "Manzana" };
+
   return (
     <div className="home-container">
+      <div className="balloons-container">
+        {[...Array(5)].map((_, i) => (
+          <motion.div
+            key={i}
+            className={`balloon balloon-${i + 1}`}
+            animate={{ y: ["100vh", "-50vh"], x: [0, 20, -20, 0] }}
+            transition={{
+              repeat: Infinity,
+              duration: 10 + i * 2,
+              ease: "linear",
+            }}
+          />
+        ))}
+      </div>
+
       <motion.h1
         initial={{ opacity: 0, y: -30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -43,6 +60,18 @@ function Home() {
           </Link>
         </motion.div>
       </div>
+
+      <motion.div
+        className="word-of-the-day"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1, duration: 0.8 }}
+      >
+        <h3>📝 Word of the Day:</h3>
+        <p>
+          <strong>{wordOfTheDay.english}</strong> - {wordOfTheDay.spanish}
+        </p>
+      </motion.div>
     </div>
   );
 }
